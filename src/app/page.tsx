@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar/Navbar';
-import Hero from '@/components/Hero';
+import Hero from '@/components/hero/Hero';
 import ProjectsSection from '@/components/ProjectsSection';
 import ArchitectureSection from '@/components/ArchitectureSection';
 import SkillsSection from '@/components/SkillsSection';

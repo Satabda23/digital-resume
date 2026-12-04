@@ -1,0 +1,476 @@
+/* ==========================================================================
+   Hero Section SCSS Module (Interactive Studio / Editorial Design)
+   ========================================================================== */
+
+.heroSection {
+  position: relative;
+  padding: 3.5rem 0 5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+
+  @media (min-width: 640px) {
+    padding: 4.5rem 0 6rem 0;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 5rem 0 6.5rem 0;
+  }
+}
+
+/* Subtle Architectural Background Grid */
+.subtleGrid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(to right, var(--border-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-strong) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 35%, transparent 100%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+  }
+}
+
+/* --- Left Column: Editorial Content --- */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Availability Pill */
+.availabilityPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 1.05rem;
+  border-radius: 9999px;
+  background-color: #fc7318; /* Exact Logo Orange */
+  color: #ffffff;            /* Crisp white text for optimal contrast */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.6rem;
+  width: fit-content;
+  box-shadow: 0 4px 16px rgba(252, 115, 24, 0.35); /* Ambient logo color glow */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(252, 115, 24, 0.45);
+  }
+}
+
+.statusIndicator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+}
+
+.statusPulse {
+   position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: #ffffff;
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+.statusDot {
+   position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff; 
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.35;
+  }
+}
+
+/* Main Display Headline */
+.headline {
+  font-size: clamp(2.35rem, 4.6vw, 4.15rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1.4rem;
+}
+
+.headlineMain {
+  display: inline;
+}
+
+.headlineAccent {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-primary);
+  display: inline;
+  margin-left: 0.3rem;
+  letter-spacing: -0.01em;
+}
+
+/* Subheadline / Role Statement */
+.bioText {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 620px;
+  margin-bottom: 2.25rem;
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+}
+
+/* Action Row Buttons */
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.75rem;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.82rem 1.6rem;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+  &:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+
+    .arrowIcon {
+      transform: translate(2px, 2px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.arrowIcon {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.4rem;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background-color: var(--surface-primary);
+    border-color: var(--text-primary);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.emailBtn {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.82rem;
+
+  &.copiedState {
+    color: var(--color-success, #10b981);
+    border-color: var(--color-success, #10b981);
+  }
+}
+
+/* Architectural Metadata Strip */
+.metadataStrip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.metadataBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.metaLabel {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  margin-bottom: 0.35rem;
+}
+
+.metaValue {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+/* Core Tooling Pills */
+.toolingRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+.toolingLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 0.25rem;
+}
+
+.toolingTag {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  background-color: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+}
+
+/* --- Right Column: Visual Frame & Interactive Switcher --- */
+.rightColumn {
+  position: relative;
+  width: 100%;
+}
+
+.heroVisualCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border-strong);
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  box-shadow: var(--card-shadow-hover);
+  background-color: var(--surface-primary);
+
+  @media (min-width: 1024px) {
+    max-width: none;
+  }
+
+  &:hover {
+    .heroArtwork {
+      transform: scale(1.035);
+    }
+
+    .spotlightLayer {
+      opacity: 1;
+    }
+  }
+}
+
+.heroArtwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  display: block;
+}
+
+/* Spotlight Hover Effect */
+.spotlightLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(2, 132, 199, 0.22),
+    transparent 65%
+  );
+}
+
+/* Floating Glass Overlay Card */
+.glassOverlayCard {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  z-index: 10;
+  padding: 1.15rem 1.25rem;
+  border-radius: 1rem;
+  background-color: rgba(14, 19, 22, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+
+  :global([data-theme='light']) & {
+    background-color: rgba(255, 255, 255, 0.82);
+    border-color: rgba(0, 0, 0, 0.12);
+  }
+}
+
+.glassTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.glassBadge {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.glassVerifiedStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-success, #10b981);
+}
+
+/* Highlight Switcher Content */
+.highlightContent {
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.25s ease;
+}
+
+.highlightMetric {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.1;
+  font-family: var(--font-sans);
+}
+
+.highlightLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 0.2rem;
+}
+
+.highlightDetail {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 0.1rem;
+}
+
+/* Interactive Switcher Project Pills */
+.pillSwitcherRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  :global([data-theme='light']) & {
+    border-top-color: rgba(0, 0, 0, 0.08);
+  }
+}
+
+.switcherPill {
+  flex: 1;
+  height: 4px;
+  border-radius: 9999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  :global([data-theme='light']) & {
+    background-color: rgba(0, 0, 0, 0.18);
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.45);
+  }
+
+  &.activePill {
+    background-color: var(--accent-primary);
+    box-shadow: 0 0 8px var(--accent-primary);
+  }
+}

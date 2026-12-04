@@ -1,0 +1,291 @@
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: rgba(255, 255, 255, 0.85);
+  transition: background-color 0.2s ease;
+
+  :global([data-theme="dark"]) & {
+    background-color: rgba(11, 15, 23, 0.85);
+  }
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 1rem;
+}
+
+/* --- Brand / Logo Section --- */
+.brandWrapper {
+  display: flex;
+  align-items: center;
+}
+
+.brandLink {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  &:hover {
+    .logoImage {
+      transform: scale(1.04);
+      filter: drop-shadow(0 2px 10px var(--accent-soft));
+    }
+  }
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.logoImage {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brandInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.locationStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  display: inline-block;
+}
+
+/* --- Desktop Nav Links --- */
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+.navLink {
+  position: relative;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.4rem 0.1rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+  // Expanding underline animation on hover
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-primary);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  &:hover {
+    color: var(--text-primary);
+    transform: translateY(-1px);
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* --- Actions Group --- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.emailBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-primary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    background: var(--surface-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--accent-soft);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+  &.activeState {
+    color: var(--color-success, #10b981);
+    border-color: var(--color-success, #10b981);
+    background: var(--surface-primary);
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.resumeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--accent-primary);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover {
+    background: var(--accent-primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.themeToggleBtn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  .themeIcon {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  &:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-secondary);
+    transform: translateY(-1px);
+    .themeIcon {
+      transform: rotate(20deg) scale(1.12);
+    }
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.hamburgerBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  &:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-secondary);
+    transform: scale(1.05);
+  }
+  &:active {
+    transform: scale(0.96);
+  }
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+/* --- Mobile Drawer Menu --- */
+.mobileMenu {
+  padding: 1rem 1.5rem;
+  background: var(--surface-primary);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  animation: slideDown 0.2s ease forwards;
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.mobileNavLink {
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+  &:hover {
+    color: var(--accent-primary);
+    background: var(--surface-secondary);
+    border-left: 2px solid var(--accent-primary);
+    transform: translateX(4px);
+  }
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

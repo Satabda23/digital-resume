@@ -48,7 +48,7 @@ export const PORTFOLIO_DATA = {
     postalCode: '781022',
     phone: '+91 6001819845',
     email: 'saptapdahazarika111@gmail.com',
-    status: 'Available for Full-time Roles & High-Impact Engineering',
+    status: 'Available for Full-time Roles',
     experienceYears: '1.5+ Years',
     summary:
       'Full Stack Developer with 1.5+ years of experience developing and maintaining production web and mobile applications using React, React Native, Next.js, TypeScript, Node.js, RESTful APIs, and SQL databases. Experienced in end-to-end application development, API integration, role-based access control (RBAC), database-driven workflows, dashboards, performance optimization, and production deployment. Currently contributing to a flagship React Native application developed for Guwahati Municipal Corporation (GMC).',

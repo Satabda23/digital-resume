@@ -1,0 +1,31 @@
+export const HERO_CONSTANTS = {
+  HEADLINE_MAIN: "Architecting scalable web & mobile systems for",
+  HEADLINE_ACCENT: "civic scale & impact.",
+  ARTWORK_SRC: "/images/hero-artwork.jpg",
+  ARTWORK_ALT: "Architectural Abstract Sculpture Artwork",
+  AUTO_ADVANCE_INTERVAL_MS: 4500,
+  COPY_TIMEOUT_MS: 2200,
+  VERIFIED_TOOLING: [
+    "Next.js 15",
+    "React Native & Expo",
+    "TypeScript",
+    "Node.js REST APIs",
+    "PostgreSQL",
+    "Multi-Tier RBAC",
+    "Cashfree Payments",
+    "Redis Caching",
+  ] as const,
+  METADATA: {
+    ROLE_LABEL: "Role",
+    ROLE_VALUE: "Full Stack & Mobile Engineer",
+    LOCATION_LABEL: "Location",
+    LOCATION_VALUE: "Guwahati, IN · Remote Worldwide",
+    FOCUS_LABEL: "Focus & Scale",
+    FOCUS_VALUE: "Civic Tech · 10K+ Institutions",
+  },
+  BUTTONS: {
+    EXPLORE: "Explore Case Studies",
+    RESUME: "📄 View ATS Resume",
+    EMAIL_COPIED: "✓ Email Copied",
+  },
+} as const;
