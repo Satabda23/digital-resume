@@ -237,7 +237,7 @@ export const PORTFOLIO_DATA = {
       ],
       metrics: [
         { label: 'Beneficiary Scope', value: 'Autonomous Council Students' },
-        { label: 'Verification', value: 'Multi-criteria Criteria' },
+        { label: 'Verification', value: 'Multi-criteria Verification' },
         { label: 'Backend Database', value: 'MySQL Relational' },
         { label: 'Frontend Stack', value: 'Next.js + TypeScript' },
       ],

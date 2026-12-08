@@ -1,153 +1,139 @@
 "use client";
-
-import React, { useState } from "react";
-import { Project } from "@/data/portfolioData";
-import {
-  PROJECT_TABS,
-  PROJECTS_CONSTANTS,
-  ProjectTabKey,
-} from "@/utils/Ui-constants/project";
-import IaqSimulator from "./InteractiveSimulators/IaqSimulator";
-import RbacSimulator from "./InteractiveSimulators/RbacSimulator";
-import MobileSyncSimulator from "./InteractiveSimulators/MobileSyncSimulator";
-import PaymentFlowSimulator from "./InteractiveSimulators/PaymentFlowSimulator";
-import styles from "./ProjectCard.module.scss";
-
-interface ProjectCardProps {
-  project: Project;
-}
-
-export default function ProjectCard({ project }: ProjectCardProps) {
-  const [activeTab, setActiveTab] = useState<ProjectTabKey>("contributions");
-  const isCmBadge = project.badge?.includes(
-    PROJECTS_CONSTANTS.CARD.CM_BADGE_KEYWORD
-  );
-
+import { useState } from "react";
+import dynamic from "next/dynamic";
+import { Project, PORTFOLIO_DATA } from "@/data/portfolioData";
+const loading = () => <p role="status">Loading interactive demo...</p>;
+const Iaq = dynamic(() => import("./InteractiveSimulators/IaqSimulator"), {
+  loading,
+});
+const Rbac = dynamic(() => import("./InteractiveSimulators/RbacSimulator"), {
+  loading,
+});
+const Sync = dynamic(
+  () => import("./InteractiveSimulators/MobileSyncSimulator"),
+  { loading },
+);
+const Payment = dynamic(
+  () => import("./InteractiveSimulators/PaymentFlowSimulator"),
+  { loading },
+);
+const titles: Record<string, string> = {
+  pms: "Education, at state scale.",
+  "gmc-survey": "Built for the field.",
+  goodair: "Making air quality visible.",
+  "gmc-payment": "Payments that keep moving.",
+  "scholarship-portal": "A clearer path to education.",
+};
+export default function ProjectCard({ project: p }: { project: Project }) {
+  const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState("contributions");
+  const index = PORTFOLIO_DATA.projects.findIndex((x) => x.id === p.id);
+  const tabs = [
+    "contributions",
+    "architecture",
+    "challenges",
+    ...(p.simulatorType ? ["demo"] : []),
+  ];
   return (
-    <article className={`card-craft ${styles.card}`}>
-      {/* Top Banner Metadata */}
-      <div className={styles.topBanner}>
-        <div className={styles.badgeGroup}>
-          <span className={styles.categoryBadge}>{project.categoryLabel}</span>
-          <span className={styles.clientOrg}>{project.clientOrOrg}</span>
-          {project.badge && (
-            <span
-              className={`${styles.highlightBadge} ${
-                isCmBadge ? styles.cmLaunch : ""
-              }`}
+    <article className={`project-story project-${p.category}`}>
+      <div className="project-index">
+        {String(index + 1).padStart(2, "0")}
+        <span>{p.categoryLabel}</span>
+        <span>{p.timeline}</span>
+      </div>
+      <div className="project-layout">
+        <div className="project-title">
+          <h3>{titles[p.id] || p.title}</h3>
+          <p>{p.title}</p>
+          <span className="project-org">{p.clientOrOrg}</span>
+        </div>
+        <div className="project-summary">
+          <p>{p.description}</p>
+          <p className="tech-line">{p.techStack.join(" / ")}</p>
+          <button
+            className="text-link"
+            aria-expanded={open}
+            aria-controls={`story-${p.id}`}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "Close project" : "Explore project"}{" "}
+            <span aria-hidden="true">{open ? "\u2212" : "\u2197"}</span>
+          </button>
+          {p.simulatorType && (
+            <button
+              className="demo-link"
+              onClick={() => {
+                setTab("demo");
+                setOpen(true);
+              }}
             >
-              {PROJECTS_CONSTANTS.CARD.BADGE_PREFIX} {project.badge}
-            </span>
+              Try demo <span aria-hidden="true">&rarr;</span>
+            </button>
           )}
         </div>
-
-        <div className={styles.timeline}>{project.timeline}</div>
       </div>
-
-      {/* Title & Subtitle */}
-      <div className={styles.titleSection}>
-        <h3 className={styles.title}>{project.title}</h3>
-        <p className={styles.subtitle}>{project.subtitle}</p>
-      </div>
-
-      {/* Metrics Grid */}
-      <div className={styles.metricsGrid}>
-        {project.metrics.map((m, idx) => (
-          <div key={idx}>
-            <div className={styles.metricValue}>{m.value}</div>
-            <div className={styles.metricLabel}>{m.label}</div>
+      <dl className="project-facts">
+        {p.metrics.slice(0, 2).map((m) => (
+          <div key={m.label}>
+            <dt>{m.label}</dt>
+            <dd>{m.value}</dd>
           </div>
         ))}
-      </div>
-
-      {/* Tech Stack Pills */}
-      <div className={styles.techStack}>
-        {project.techStack.map((tech, idx) => (
-          <span key={idx} className={styles.techTag}>
-            {tech}
-          </span>
-        ))}
-      </div>
-
-      {/* Tab Navigation for Deep Dive */}
-      <div className={styles.tabBar} role="tablist">
-        {PROJECT_TABS.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab.key}
-            onClick={() => setActiveTab(tab.key)}
-            className={`${styles.tabBtn} ${
-              activeTab === tab.key ? styles.activeTab : ""
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-
-        {project.simulatorType && (
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "simulator"}
-            onClick={() => setActiveTab("simulator")}
-            className={`${styles.tabBtn} ${styles.simulatorTab} ${
-              activeTab === "simulator" ? styles.activeTab : ""
-            }`}
-          >
-            {PROJECTS_CONSTANTS.CARD.SIMULATOR_TAB_LABEL}
-          </button>
-        )}
-      </div>
-
-      {/* Tab Panels */}
-      {activeTab === "contributions" && (
-        <div>
-          <p className={styles.description}>{project.description}</p>
-          <ul className={styles.contributionsList}>
-            {project.keyContributions.map((item, idx) => (
-              <li key={idx} className={styles.contributionItem}>
-                <span className={styles.bulletIcon} aria-hidden="true">
-                  {PROJECTS_CONSTANTS.CARD.BULLET_SYMBOL}
-                </span>
-                <span>{item}</span>
-              </li>
+      </dl>
+      {open && (
+        <div id={`story-${p.id}`} className="project-detail">
+          <div className="detail-tabs" aria-label="Project details">
+            {tabs.map((t) => (
+              <button
+                key={t}
+                aria-pressed={tab === t}
+                onClick={() => setTab(t)}
+              >
+                {t === "demo"
+                  ? "Interactive demo"
+                  : t.charAt(0).toUpperCase() + t.slice(1)}
+              </button>
             ))}
-          </ul>
-        </div>
-      )}
-
-      {activeTab === "architecture" && (
-        <div className={styles.architectureBox}>
-          <h4 className={styles.architectureTitle}>
-            {PROJECTS_CONSTANTS.CARD.ARCHITECTURE_HEADING}
-          </h4>
-          <p className={styles.architectureText}>
-            {project.architectureOverview}
-          </p>
-        </div>
-      )}
-
-      {activeTab === "challenges" && (
-        <div className={styles.challengesList}>
-          {project.challengesSolved.map((item, idx) => (
-            <div key={idx} className={styles.challengeItem}>
-              <span className={styles.challengeBadge}>
-                [{PROJECTS_CONSTANTS.CARD.CHALLENGE_PREFIX} {idx + 1}]
-              </span>
-              <span className={styles.challengeText}>{item}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {activeTab === "simulator" && project.simulatorType && (
-        <div>
-          {project.simulatorType === "goodair-iaq" && <IaqSimulator />}
-          {project.simulatorType === "pms-rbac" && <RbacSimulator />}
-          {project.simulatorType === "gmc-survey" && <MobileSyncSimulator />}
-          {project.simulatorType === "gmc-payment" && <PaymentFlowSimulator />}
+          </div>
+          <div className="detail-content">
+            <dl className="expanded-facts">
+              {p.metrics.slice(2).map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {tab === "contributions" && (
+              <ul>
+                {p.keyContributions.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            )}
+            {tab === "architecture" && <p>{p.architectureOverview}</p>}
+            {tab === "challenges" && (
+              <ul>
+                {p.challengesSolved.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            )}
+            {tab === "demo" && (
+              <>
+                <p className="demo-note">
+                  Interactive simulation of the workflow. Uses sample data,
+                  separate from production systems.
+                </p>
+                <div className="simulator-shell">
+                  {p.simulatorType === "pms-rbac" && <Rbac />}
+                  {p.simulatorType === "gmc-survey" && <Sync />}
+                  {p.simulatorType === "goodair-iaq" && <Iaq />}
+                  {p.simulatorType === "gmc-payment" && <Payment />}
+                </div>
+              </>
+            )}
+          </div>
         </div>
       )}
     </article>

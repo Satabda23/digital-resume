@@ -1,151 +1,75 @@
 "use client";
-
-import React, { useState } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import { useTheme } from "../ThemeContext";
-import { PORTFOLIO_DATA } from "@/data/portfolioData";
-import styles from "./Navbar.module.scss";
-import {
-  NAV_LINKS,
-  LOGO_CONFIG,
-  EMAIL_CONFIG,
-  NAV_UI_TEXT,
-  buildGmailComposeUrl,
-} from "../../utils/Ui-constants/navbar";
-
-interface NavbarProps {
-  onOpenResume: () => void;
-}
-
-export default function Navbar({ onOpenResume }: NavbarProps) {
+import { NAV_LINKS } from "@/utils/Ui-constants/navbar";
+export default function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
   const { theme, toggleTheme } = useTheme();
-  const [opened, setOpened] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const gmailComposeUrl = buildGmailComposeUrl(
-    PORTFOLIO_DATA.personal.email,
-    EMAIL_CONFIG.DEFAULT_SUBJECT,
-    EMAIL_CONFIG.BODY_TEMPLATE(PORTFOLIO_DATA.personal.name)
-  );
-
-  const handleEmailClick = () => {
-    if (navigator?.clipboard) {
-      navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email);
-    }
-    setOpened(true);
-    setTimeout(() => {
-      setOpened(false);
-    }, EMAIL_CONFIG.COPIED_FEEDBACK_DURATION_MS);
-  };
-
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const close = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
   return (
-    <header className={styles.header}>
-      <div className={`container ${styles.container}`}>
-        {/* Brand / Logo */}
-        <div className={styles.brandWrapper}>
-          <a
-            href={LOGO_CONFIG.HOME_HREF}
-            className={styles.brandLink}
-            aria-label={NAV_UI_TEXT.ARIA.HOME}
-          >
-            <div className={styles.logoContainer}>
-              <Image
-                src={LOGO_CONFIG.SRC}
-                alt={`${PORTFOLIO_DATA.personal.name} ${LOGO_CONFIG.ALT_SUFFIX}`}
-                width={LOGO_CONFIG.WIDTH}
-                height={LOGO_CONFIG.HEIGHT}
-                priority
-                className={styles.logoImage}
-              />
-            </div>
-          </a>
-        </div>
-
-        {/* Desktop Navigation Links */}
-        <nav
-          className={styles.desktopNav}
-          aria-label={NAV_UI_TEXT.ARIA.PRIMARY_NAV}
-        >
-          {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className={styles.navLink}>
-              {link.label}
+    <header className="site-header">
+      <div className="container nav-inner">
+        <a href="#top" aria-label="Saptapda Hazarika home" className="brand">
+          <span className="brand-wordmark">SAPTAPDA<br />HAZARIKA</span>
+        </a>
+        <nav className="desktop-nav" aria-label="Primary navigation">
+          {NAV_LINKS.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label}
             </a>
           ))}
         </nav>
-
-        {/* Actions Section */}
-        <div className={styles.actions}>
-          {/* Direct Gmail Open & Copy Link Button */}
-          <a
-            href={gmailComposeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={handleEmailClick}
-            title={EMAIL_CONFIG.TOOLTIP}
-            className={`${styles.emailBtn} ${opened ? styles.activeState : ""}`}
-          >
-            {opened
-              ? NAV_UI_TEXT.EMAIL_BUTTON_SUCCESS
-              : NAV_UI_TEXT.EMAIL_BUTTON_DEFAULT}
-          </a>
-
-          {/* ATS Resume Modal Trigger */}
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className={styles.resumeBtn}
-          >
-            {NAV_UI_TEXT.RESUME_BUTTON}
+        <div className="nav-actions">
+          <button onClick={onOpenResume} className="nav-resume">
+            Résumé ↗
           </button>
-
-          {/* Dark / Light Toggle */}
           <button
-            type="button"
             onClick={toggleTheme}
-            aria-label={NAV_UI_TEXT.ARIA.THEME_TOGGLE}
-            title={`Switch to ${theme === "dark" ? "Light" : "Dark"} mode`}
-            className={styles.themeToggleBtn}
+            className="theme-toggle"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
           >
-            <span className={styles.themeIcon}>
-              {theme === "dark"
-                ? NAV_UI_TEXT.THEME_LIGHT_ICON
-                : NAV_UI_TEXT.THEME_DARK_ICON}
-            </span>
+            <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
+            <svg className="theme-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              {theme === "dark" ? (
+                <>
+                  <circle cx="16" cy="16" r="6" fill="currentColor" stroke="none" />
+                  <path d="M16 2v5m0 18v5M2 16h5m18 0h5M6 6l3.5 3.5m13 13L26 26M6 26l3.5-3.5m13-13L26 6" />
+                </>
+              ) : (
+                <path d="M27 19A12 12 0 0 1 13 5a12 12 0 1 0 14 14Z" />
+              )}
+            </svg>
           </button>
-
-          {/* Mobile Menu Hamburger */}
           <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={NAV_UI_TEXT.ARIA.MOBILE_MENU}
-            aria-expanded={mobileMenuOpen}
-            className={styles.hamburgerBtn}
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            onClick={() => setOpen(!open)}
           >
-            {mobileMenuOpen
-              ? NAV_UI_TEXT.HAMBURGER_OPEN_ICON
-              : NAV_UI_TEXT.HAMBURGER_CLOSED_ICON}
+            <span className={open ? "hamburger is-open" : "hamburger"}><i /><i /><i /></span>
           </button>
         </div>
       </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div
-          className={styles.mobileMenu}
-          role="dialog"
-          aria-label={NAV_UI_TEXT.ARIA.MOBILE_NAV}
+      {open && (
+        <nav
+          id="mobile-navigation"
+          className="mobile-nav container"
+          aria-label="Mobile navigation"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className={styles.mobileNavLink}
-            >
-              {link.label}
+          {NAV_LINKS.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+              {l.label}
+              <span aria-hidden="true">↗</span>
             </a>
           ))}
-        </div>
+        </nav>
       )}
     </header>
   );
