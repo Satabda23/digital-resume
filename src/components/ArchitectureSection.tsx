@@ -1,104 +1,50 @@
 "use client";
-
-import React, { useState } from "react";
+import { useState } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
-import {
-  ARCHITECTURE_CONSTANTS,
-  getPipelineLabel,
-} from "@/utils/Ui-constants/architecture";
-import styles from "./ArchitectureSection.module.scss";
-
 export default function ArchitectureSection() {
-  const [selectedArchId, setSelectedArchId] = useState<string>(
-    ARCHITECTURE_CONSTANTS.DEFAULT_ARCH_ID
-  );
-
-  const activeArch =
-    PORTFOLIO_DATA.architectures.find((a) => a.id === selectedArchId) ||
-    PORTFOLIO_DATA.architectures[0];
-
+  const [index, setIndex] = useState(0);
+  const arch = PORTFOLIO_DATA.architectures[index];
   return (
-    <section
-      id={ARCHITECTURE_CONSTANTS.SECTION_ID}
-      className={styles.architectureSection}
-    >
+    <section id="architecture" className="architecture-section section-space">
       <div className="container">
-        {/* Header */}
-        <div className={styles.sectionHeader}>
-          <div className="section-tag">
-            {ARCHITECTURE_CONSTANTS.HEADER.TAG}
-          </div>
-          <h2 className="section-title">
-            {ARCHITECTURE_CONSTANTS.HEADER.TITLE}
-          </h2>
-          <p className="section-subtitle">
-            {ARCHITECTURE_CONSTANTS.HEADER.SUBTITLE}
-          </p>
-        </div>
-
-        {/* Pipeline Selector Tabs */}
-        <div className={styles.selectorGrid} role="tablist">
-          {PORTFOLIO_DATA.architectures.map((arch) => {
-            const isSelected = selectedArchId === arch.id;
-            return (
+        <h2>Behind the interface.</h2>
+        <p className="section-intro">
+          A closer look at the workflows, constraints, and data moving through
+          these systems.
+        </p>
+        <div className="architecture-tabs" aria-label="Choose architecture">
+          {["Education governance", "Sensor telemetry", "Offline mobility"].map(
+            (label, i) => (
               <button
-                key={arch.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setSelectedArchId(arch.id)}
-                className={`${styles.selectorCard} ${
-                  isSelected ? styles.active : ""
-                }`}
+                key={label}
+                onClick={() => setIndex(i)}
+                aria-pressed={index === i}
               >
-                <div className={styles.pipelineTag}>
-                  {getPipelineLabel(arch.id)}
-                </div>
-                <div className={styles.pipelineTitle}>{arch.title}</div>
+                {label} <span aria-hidden="true">↗</span>
               </button>
-            );
-          })}
+            ),
+          )}
         </div>
-
-        {/* Selected Architecture Breakdown Card */}
-        <div className={`card-craft ${styles.breakdownCard}`}>
-          <div className={styles.cardHeader}>
-            <span className={styles.cardEyebrow}>
-              {ARCHITECTURE_CONSTANTS.CARD.EYEBROW}
-            </span>
-            <h3 className={styles.cardTitle}>{activeArch.title}</h3>
-            <p className={styles.cardContext}>{activeArch.context}</p>
+        <div className="architecture-layout">
+          <div>
+            <h3>{arch.title}</h3>
+            <p>{arch.context}</p>
           </div>
-
-          {/* Sequential Step Pipeline */}
-          <div className={styles.pipelineList}>
-            {activeArch.steps.map((step, idx) => (
-              <div key={idx} className={styles.stepRow}>
-                {/* Node indicator with connection line */}
-                <div className={styles.nodeColumn} aria-hidden="true">
-                  <div className={styles.nodeCircle}>{idx + 1}</div>
-                  {idx < activeArch.steps.length - 1 && (
-                    <div className={styles.connectorLine} />
-                  )}
+          <ol className="pipeline">
+            {arch.steps.map((s, i) => (
+              <li key={s.stage}>
+                <span className="pipeline-number">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h4>{s.stage.replace(/^\d+\. /, "")}</h4>
+                  <span className="step-role">{s.role}</span>
+                  <p>{s.action}</p>
+                  <p className="data-point">{s.dataPoint}</p>
                 </div>
-
-                {/* Step content */}
-                <div className={styles.stepContent}>
-                  <div className={styles.stepHeader}>
-                    <strong className={styles.stepStage}>{step.stage}</strong>
-                    <span className={styles.stepRole}>{step.role}</span>
-                  </div>
-
-                  <p className={styles.stepAction}>{step.action}</p>
-
-                  <div className={styles.dataGuaranteeBadge}>
-                    {ARCHITECTURE_CONSTANTS.CARD.DATA_GUARANTEE_PREFIX}{" "}
-                    {step.dataPoint}
-                  </div>
-                </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

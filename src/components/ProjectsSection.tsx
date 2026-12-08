@@ -1,112 +1,75 @@
 "use client";
-
-import React, { useState } from "react";
+import { useState } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
-import {
-  PROJECT_CATEGORIES,
-  PROJECTS_CONSTANTS,
-} from "@/utils/Ui-constants/project";
+import { PROJECT_CATEGORIES } from "@/utils/Ui-constants/project";
 import ProjectCard from "./ProjectCard";
-import styles from "./ProjectsSection.module.scss";
-
 export default function ProjectsSection() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const categories = PROJECT_CATEGORIES.map((cat) => ({
-    ...cat,
-    count:
-      cat.key === "all"
-        ? PORTFOLIO_DATA.projects.length
-        : PORTFOLIO_DATA.projects.filter((p) => p.category === cat.key).length,
-  }));
-
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-
-  const filteredProjects = PORTFOLIO_DATA.projects.filter((project) => {
-    const matchesCategory =
-      selectedCategory === "all" || project.category === selectedCategory;
-    const matchesSearch =
-      !normalizedQuery ||
-      project.title.toLowerCase().includes(normalizedQuery) ||
-      project.subtitle.toLowerCase().includes(normalizedQuery) ||
-      project.techStack.some((t) =>
-        t.toLowerCase().includes(normalizedQuery)
-      ) ||
-      project.clientOrOrg.toLowerCase().includes(normalizedQuery);
-
-    return matchesCategory && matchesSearch;
-  });
-
+  const [category, setCategory] = useState("all");
+  const [query, setQuery] = useState("");
+  const projects = PORTFOLIO_DATA.projects.filter(
+    (p) =>
+      (category === "all" || p.category === category) &&
+      [p.title, p.subtitle, p.clientOrOrg, ...p.techStack]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
   return (
-    <section
-      id={PROJECTS_CONSTANTS.SECTION_ID}
-      className={styles.projectsSection}
-    >
-      <div className="container">
-        {/* Section Header */}
-        <div className={styles.sectionHeader}>
-          <div className="section-tag">{PROJECTS_CONSTANTS.HEADER.TAG}</div>
-          <h2 className="section-title">{PROJECTS_CONSTANTS.HEADER.TITLE}</h2>
-          <p className="section-subtitle">
-            {PROJECTS_CONSTANTS.HEADER.SUBTITLE}
-          </p>
-        </div>
-
-        {/* Filters and Search Bar */}
-        <div className={styles.toolbar}>
-          {/* Category Pills */}
-          <div className={styles.categoryList}>
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat.key;
-              return (
-                <button
-                  key={cat.key}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.key)}
-                  className={`${styles.categoryPill} ${
-                    isSelected ? styles.active : ""
-                  }`}
-                >
-                  {cat.label} ({cat.count})
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Quick Search */}
-          <div className={styles.searchWrapper}>
-            <input
-              type="text"
-              placeholder={PROJECTS_CONSTANTS.SEARCH.PLACEHOLDER}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className={styles.searchInput}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                aria-label={PROJECTS_CONSTANTS.SEARCH.CLEAR_ARIA}
-                className={styles.clearBtn}
-              >
-                {PROJECTS_CONSTANTS.SEARCH.CLEAR_ICON}
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Project List */}
-        {filteredProjects.length === 0 ? (
-          <div className={styles.emptyState}>
-            {PROJECTS_CONSTANTS.SEARCH.EMPTY_MESSAGE}
-          </div>
-        ) : (
-          filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))
-        )}
+    <section id="projects" className="container section-space work-section">
+      <div className="work-heading">
+        <h2>
+          Selected work
+          <span className="accent">
+            {" "}
+            ({String(PORTFOLIO_DATA.projects.length).padStart(2, "0")})
+          </span>
+        </h2>
+        <p>
+          Government workflows. Field mobility. Real-time environmental data.
+        </p>
       </div>
+      <div className="project-toolbar">
+        <div className="filter-list" aria-label="Filter projects">
+          {PROJECT_CATEGORIES.map((c) => (
+            <button
+              key={c.key}
+              aria-pressed={category === c.key}
+              onClick={() => setCategory(c.key)}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <label className="search-label">
+          <span className="sr-only">Search projects</span>
+          <input
+            type="search"
+            placeholder="Search projects or technology"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+      </div>
+      <div aria-live="polite" className="sr-only">
+        {projects.length} projects found
+      </div>
+      {projects.length ? (
+        projects.map((p) => <ProjectCard key={p.id} project={p} />)
+      ) : (
+        <div className="empty-state">
+          <h3>No matching projects.</h3>
+          <p>Try Next.js, Expo, Redis, or a different category.</p>
+          <button
+            className="text-link"
+            onClick={() => {
+              setQuery("");
+              setCategory("all");
+            }}
+          >
+            Reset filters ↗
+          </button>
+        </div>
+      )}
     </section>
   );
 }
