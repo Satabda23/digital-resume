@@ -3,33 +3,38 @@ import { useState } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { PROJECT_CATEGORIES } from "@/utils/Ui-constants/project";
 import ProjectCard from "./ProjectCard";
+import styles from "./ProjectsSection.module.scss";
 export default function ProjectsSection() {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const projects = PORTFOLIO_DATA.projects.filter(
     (p) =>
       (category === "all" || p.category === category) &&
-      [p.title, p.subtitle, p.clientOrOrg, ...p.techStack]
+      [
+        p.title,
+        p.shortTitle,
+        p.summary,
+        p.subtitle,
+        p.categoryLabel,
+        p.description,
+        p.clientOrOrg,
+        ...p.techStack,
+      ]
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
   return (
-    <section id="projects" className="container section-space work-section">
-      <div className="work-heading">
+    <section id="projects" className="container">
+      <div className={styles.toolbar}>
         <h2>
-          Selected work
-          <span className="accent">
-            {" "}
-            ({String(PORTFOLIO_DATA.projects.length).padStart(2, "0")})
-          </span>
+          Selected projects <sup aria-hidden="true">{projects.length}</sup>
         </h2>
-        <p>
-          Government workflows. Field mobility. Real-time environmental data.
-        </p>
-      </div>
-      <div className="project-toolbar">
-        <div className="filter-list" aria-label="Filter projects">
+        <div
+          className={styles.filters}
+          role="group"
+          aria-label="Filter projects"
+        >
           {PROJECT_CATEGORIES.map((c) => (
             <button
               key={c.key}
@@ -40,11 +45,21 @@ export default function ProjectsSection() {
             </button>
           ))}
         </div>
-        <label className="search-label">
+        <label className={styles.search}>
           <span className="sr-only">Search projects</span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <circle cx={10} cy={10} r={7} />
+            <path d="M15 15l6 6" />
+          </svg>
           <input
             type="search"
-            placeholder="Search projects or technology"
+            placeholder="Search projects or tech"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -54,7 +69,11 @@ export default function ProjectsSection() {
         {projects.length} projects found
       </div>
       {projects.length ? (
-        projects.map((p) => <ProjectCard key={p.id} project={p} />)
+        <div className={styles.grid}>
+          {projects.map((p) => (
+            <ProjectCard key={p.id} project={p} />
+          ))}
+        </div>
       ) : (
         <div className="empty-state">
           <h3>No matching projects.</h3>

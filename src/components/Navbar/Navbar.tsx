@@ -16,7 +16,7 @@ export default function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
     <header className="site-header">
       <div className="container nav-inner">
         <a href="#top" aria-label="Saptapda Hazarika home" className="brand">
-          <span className="brand-wordmark">SAPTAPDA<br />HAZARIKA</span>
+          <span className="brand-wordmark">SH<span className="accent">.</span></span>
         </a>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {NAV_LINKS.map((l) => (

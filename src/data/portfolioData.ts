@@ -1,6 +1,8 @@
 export interface Project {
   id: string;
   title: string;
+  shortTitle: string;
+  summary: string;
   subtitle: string;
   category: 'civic' | 'mobile' | 'iot' | 'web';
   categoryLabel: string;
@@ -80,6 +82,8 @@ export const PORTFOLIO_DATA = {
   projects: [
     {
       id: 'pms',
+      shortTitle: 'Assam education portal',
+      summary: 'A verification workflow for 10,000+ schools and colleges and 35,000+ educators.',
       title: 'Provincialization Management System (PMS)',
       subtitle: 'State-Level Education Governance & Institutional Verification Portal',
       category: 'civic',
@@ -116,6 +120,8 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'gmc-survey',
+      shortTitle: 'GMC household survey',
+      summary: 'An offline survey app for municipal teams collecting household data across Guwahati.',
       title: 'GMC Swachhata Sakhi Household Survey App',
       subtitle: 'Civic Field Operations & Household Profiling Mobile Platform',
       category: 'mobile',
@@ -151,6 +157,8 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'goodair',
+      shortTitle: 'GoodAir',
+      summary: 'A live dashboard that tracks indoor air quality from connected sensors.',
       title: 'GoodAir Monitoring System & Corporate Website',
       subtitle: 'Real-Time Indoor Air Quality (IAQ) Sensor Telemetry & Ingestion Platform',
       category: 'iot',
@@ -186,6 +194,8 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'gmc-payment',
+      shortTitle: 'GMC payments',
+      summary: 'A mobile app for collecting and verifying municipal service fees on site.',
       title: 'GMC Swachhata Sakhi Payment App',
       subtitle: 'Digital Civic Revenue Collection & Mobile Payment Integration',
       category: 'mobile',
@@ -219,6 +229,8 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'scholarship-portal',
+      shortTitle: 'Scholarship portal',
+      summary: 'An application and verification portal for the Mising Autonomous Council.',
       title: 'Scholarship Portal – Mising Autonomous Council',
       subtitle: 'Centralized Welfare Scholarship Application & Beneficiary Processing',
       category: 'web',

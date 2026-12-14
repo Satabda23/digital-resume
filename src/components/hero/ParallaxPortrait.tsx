@@ -353,7 +353,7 @@ export default function ParallaxPortrait({
         width={1007}
         height={1105}
         priority
-        sizes="(max-width: 767px) 85vw, 46vw"
+        sizes="(max-width: 767px) 36vw, 350px"
       />
       <canvas
         ref={canvasRef}

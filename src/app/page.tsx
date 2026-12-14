@@ -24,11 +24,11 @@ export default function Home() {
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
       <main id="main-content">
         <Hero onOpenResume={() => setIsResumeOpen(true)} />
-        <AboutSection />
         <ProjectsSection />
+        <AboutSection />
         <ArchitectureSection />
-        <SkillsSection />
         <ExperienceSection />
+        <SkillsSection />
         <ContactSection />
       </main>
       <Footer />
