@@ -1,7 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Project, PORTFOLIO_DATA } from "@/data/portfolioData";
+import { Project } from "@/data/portfolioData";
+import styles from "./ProjectCard.module.scss";
+import ProjectPreview from "./ProjectPreview";
+
 const loading = () => <p role="status">Loading interactive demo...</p>;
 const Iaq = dynamic(() => import("./InteractiveSimulators/IaqSimulator"), {
   loading,
@@ -17,93 +20,103 @@ const Payment = dynamic(
   () => import("./InteractiveSimulators/PaymentFlowSimulator"),
   { loading },
 );
-const titles: Record<string, string> = {
-  pms: "Education, at state scale.",
-  "gmc-survey": "Built for the field.",
-  goodair: "Making air quality visible.",
-  "gmc-payment": "Payments that keep moving.",
-  "scholarship-portal": "A clearer path to education.",
-};
+
 export default function ProjectCard({ project: p }: { project: Project }) {
-  const [open, setOpen] = useState(false);
-  const [tab, setTab] = useState("contributions");
-  const index = PORTFOLIO_DATA.projects.findIndex((x) => x.id === p.id);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [tab, setTab] = useState("");
+  const { shortTitle: title, summary } = p;
+  function open(section: string) {
+    setTab(section);
+    dialog.current?.showModal();
+  }
   const tabs = [
+    "overview",
     "contributions",
     "architecture",
     "challenges",
     ...(p.simulatorType ? ["demo"] : []),
   ];
   return (
-    <article className={`project-story project-${p.category}`}>
-      <div className="project-index">
-        {String(index + 1).padStart(2, "0")}
-        <span>{p.categoryLabel}</span>
-        <span>{p.timeline}</span>
+    <article className={styles.card}>
+      <div className={styles.cover}>
+        <ProjectPreview id={p.id} />
       </div>
-      <div className="project-layout">
-        <div className="project-title">
-          <h3>{titles[p.id] || p.title}</h3>
-          <p>{p.title}</p>
-          <span className="project-org">{p.clientOrOrg}</span>
-        </div>
-        <div className="project-summary">
-          <p>{p.description}</p>
-          <p className="tech-line">{p.techStack.join(" / ")}</p>
-          <button
-            className="text-link"
-            aria-expanded={open}
-            aria-controls={`story-${p.id}`}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? "Close project" : "Explore project"}{" "}
-            <span aria-hidden="true">{open ? "\u2212" : "\u2197"}</span>
+      <div className={styles.heading}>
+        <h3>
+          <button onClick={() => open("overview")} aria-haspopup="dialog">
+            {title} <span aria-hidden="true">↗</span>
           </button>
-          {p.simulatorType && (
-            <button
-              className="demo-link"
-              onClick={() => {
-                setTab("demo");
-                setOpen(true);
-              }}
-            >
-              Try demo <span aria-hidden="true">&rarr;</span>
-            </button>
-          )}
-        </div>
+        </h3>
+        {p.simulatorType && (
+          <button
+            className={styles.demo}
+            aria-haspopup="dialog"
+            aria-label={`Try demo for ${title}`}
+            onClick={() => open("demo")}
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 2L14 8L3 14Z" fill="currentColor" />
+            </svg>{" "}
+            Try demo
+          </button>
+        )}
       </div>
-      <dl className="project-facts">
-        {p.metrics.slice(0, 2).map((m) => (
-          <div key={m.label}>
-            <dt>{m.label}</dt>
-            <dd>{m.value}</dd>
-          </div>
-        ))}
-      </dl>
-      {open && (
-        <div id={`story-${p.id}`} className="project-detail">
-          <div className="detail-tabs" aria-label="Project details">
+      <p>{summary}</p>
+      <div className={styles.stack}>
+        {p.techStack.slice(0, 3).join("  ·  ")}
+      </div>
+      <dialog
+        ref={dialog}
+        aria-labelledby={p.id}
+        className={styles.dialog}
+        onClose={() => setTab("")}
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <div>
+          <header>
+            <h3 id={p.id}>{p.title}</h3>
+            <button
+              aria-label="Close project"
+              onClick={() => dialog.current?.close()}
+            >
+              ×
+            </button>
+          </header>
+          <div
+            className="detail-tabs"
+            role="group"
+            aria-label="Project details"
+          >
             {tabs.map((t) => (
               <button
                 key={t}
                 aria-pressed={tab === t}
                 onClick={() => setTab(t)}
               >
-                {t === "demo"
-                  ? "Interactive demo"
-                  : t.charAt(0).toUpperCase() + t.slice(1)}
+                {t === "demo" ? "Demo" : t.charAt(0).toUpperCase() + t.slice(1)}
               </button>
             ))}
           </div>
-          <div className="detail-content">
-            <dl className="expanded-facts">
-              {p.metrics.slice(2).map((m) => (
-                <div key={m.label}>
-                  <dt>{m.label}</dt>
-                  <dd>{m.value}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="detail-content" key={tab}>
+            {tab === "overview" && (
+              <>
+                <p>
+                  {p.clientOrOrg} · {p.timeline}
+                </p>
+                <p>{p.description}</p>
+                <dl className="expanded-facts">
+                  {p.metrics.map((m) => (
+                    <div key={m.label}>
+                      <dt>{m.label}</dt>
+                      <dd>{m.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p>{p.techStack.join(" · ")}</p>
+              </>
+            )}
             {tab === "contributions" && (
               <ul>
                 {p.keyContributions.map((c) => (
@@ -135,7 +148,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
             )}
           </div>
         </div>
-      )}
+      </dialog>
     </article>
   );
 }
