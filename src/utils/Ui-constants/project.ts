@@ -16,7 +16,7 @@ export interface ProjectTabConfig {
 
 export const PROJECT_CATEGORIES: readonly ProjectCategoryConfig[] = [
   { key: "all", label: "All" },
-  { key: "civic", label: "Civic" },
+  { key: "civic", label: "Portals" },
   { key: "mobile", label: "Mobile" },
   { key: "iot", label: "IoT" },
   { key: "web", label: "Web" },

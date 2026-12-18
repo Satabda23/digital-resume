@@ -8,12 +8,12 @@ export default function Hero({ onOpenResume }: { onOpenResume: () => void }) {
   return (
     <section className="intro container" id="top" ref={heroRef}>
       <div>
-        <p className="role">Full stack &amp; mobile engineer</p>
+        <p className="role">Full-Stack Developer</p>
         <h1>
           Saptapda Hazarika<span className="accent">.</span>
         </h1>
         <p className="bio">
-          I build web and mobile apps for schools, city services and air quality
+          I build web and mobile apps for city services and air quality
           monitoring.
         </p>
         <div className="availability">

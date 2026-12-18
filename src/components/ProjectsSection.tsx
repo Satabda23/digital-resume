@@ -28,7 +28,7 @@ export default function ProjectsSection() {
     <section id="projects" className="container">
       <div className={styles.toolbar}>
         <h2>
-          Selected projects <sup aria-hidden="true">{projects.length}</sup>
+          Featured Work <sup aria-hidden="true">{projects.length}</sup>
         </h2>
         <div
           className={styles.filters}

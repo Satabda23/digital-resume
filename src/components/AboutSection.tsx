@@ -3,27 +3,18 @@ export default function AboutSection() {
   return (
     <section id="about" className="about-section container section-space">
       <div className="about-heading">
-        <span className="eyebrow">A little context</span>
+        <span className="eyebrow">Professional Overview</span>
         <h2>
-          Software meets <br />
-          the real world.
+          Connecting Technology <br />
+          With Practical Solutions.
         </h2>
       </div>
       <div className="about-copy">
         <p className="large-copy">
-          I’m Saptapda, a full stack developer based in Guwahati, Assam. My work
-          connects thoughtful interfaces with the systems behind them.
+          I’m Saptapda, a Full Stack Developer based in Guwahati, Assam,
+          specializing in web and mobile application development.
         </p>
         <p>{data.personal.summary}</p>
-        <div className="impact-pair">
-          {data.highlights.slice(0, 2).map((h) => (
-            <div key={h.metric}>
-              <strong>{h.metric}</strong>
-              <span>{h.label}</span>
-              <p>{h.detail}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

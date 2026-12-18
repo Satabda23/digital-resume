@@ -556,7 +556,7 @@ Computer Science and Engineering | Chandigarh University, Punjab | Jan 2022`;
                 marginBottom: "0.75rem",
               }}
             >
-              Selected Projects
+              Featured Work
             </h2>
 
             {/* GMC Survey */}

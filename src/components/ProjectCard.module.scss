@@ -11,9 +11,20 @@
 .cover {
   overflow: hidden;
   border-radius: 16px;
-  svg {
+  background: #edf2fc;
+   svg {
     display: block;
     width: 100%;
+    transition: transform 0.55s var(--ease);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: top;
     transition: transform 0.55s var(--ease);
   }
 }
@@ -52,6 +63,10 @@
 @media (hover: hover) {
   .card:has(h3 button:hover) .cover svg {
     transform: scale(1.045);
+  }
+
+  .card:has(h3 button:hover) .cover img {
+    transform: scale(1.02);
   }
 }
 .demo {

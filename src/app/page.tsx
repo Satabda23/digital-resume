@@ -6,7 +6,6 @@ import AboutSection from "@/components/AboutSection";
 import RevealObserver from "@/components/RevealObserver";
 import Hero from "@/components/hero/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
-import ArchitectureSection from "@/components/ArchitectureSection";
 import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import ContactSection from "@/components/ContactSection";
@@ -26,7 +25,6 @@ export default function Home() {
         <Hero onOpenResume={() => setIsResumeOpen(true)} />
         <ProjectsSection />
         <AboutSection />
-        <ArchitectureSection />
         <ExperienceSection />
         <SkillsSection />
         <ContactSection />

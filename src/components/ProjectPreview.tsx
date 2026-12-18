@@ -1,3 +1,16 @@
+import Image from "next/image";
+
+const previewImages: Record<string, { src: string; alt: string }> = {
+  pms: {
+    src: "/images/pms.png",
+    alt: "Provincialization Management System preview",
+  },
+  "gmc-survey": {
+    src: "/images/gmc-survey.png",
+    alt: "GMC Household Survey mobile app preview",
+  },
+};
+
 // Illustrative interfaces with sample data, independent of the live demos.
 const dashboards = {
   pms: {
@@ -118,85 +131,83 @@ function Dashboard({ data: d }: { data: typeof dashboards.pms }) {
 
 function Phone({ payment, second }: { payment: boolean; second: boolean }) {
   const color = payment ? "#a34620" : "#006650";
-  const labels = payment
-    ? ["Service fee", "Payment method", "Confirmation"]
-    : ["Household details", "Waste collection", "Segregation"];
   return (
     <g
       transform={
         second
-          ? "translate(310 65) rotate(10 94 180)"
-          : "translate(103 24) rotate(-10 94 180)"
+          ? "translate(340 48) rotate(3)"
+          : "translate(172 30) rotate(-3)"
       }
     >
-      <rect
-        width="188"
-        height="380"
-        fill="#101615"
-        rx="32"
-        stroke="#515753"
-        strokeWidth="3"
-      />
-      <rect x="6" y="6" width="176" height="368" rx="26" fill="#fafcfb" />
-      <rect x="66" y="11" width="56" height="14" rx="7" fill="#101615" />
-      <text x="24" y="23" fontSize="9" fontWeight="bold">
-        9:41
+      <rect width="178" height="310" rx="22" fill="#18253a" />
+      <rect x="7" y="7" width="164" height="296" rx="16" fill="#f7f9fc" />
+      <rect x="57" y="13" width="64" height="11" rx="6" fill="#18253a" />
+      <rect x="14" y="35" width="150" height="44" rx="9" fill={color} />
+      <text x="24" y="54" fontSize="11" fill="white" fontWeight="bold">
+        {payment ? "GMC Payment" : "Swachhata Sakhi"}
       </text>
-      <path d="M141 20h8m3 0h10" stroke="#101615" strokeWidth="4" />
-      <text x="21" y="55" fontSize="14" fontWeight="bold">
+      <text x="24" y="70" fontSize="9" fill="white" opacity=".82">
         {second
           ? payment
-            ? "Payment details"
-            : "New survey"
-          : "Swachhata Sakhi"}
+            ? "Receipt #8421"
+            : "Ward 14 · Offline sync"
+          : payment
+            ? "Cashfree · Ward 14"
+            : "Household survey"}
       </text>
-      <text x="21" y="73" fill="#566762" fontSize="10">
-        Ward 12 · Guwahati
-      </text>
-      {second ? (
-        <>
-          <path d="M21 92h144" stroke="#e5ebe7" strokeWidth="5" />
-          <path d="M21 92h94" stroke={color} strokeWidth="5" />
-          {labels.map((l, i) => (
-            <g key={l} transform={`translate(20 ${115 + i * 54})`}>
-              <rect width="148" height="44" rx="8" fill="#eef2ef" />
-              <circle
-                cx="17"
-                cy="22"
-                r="8"
-                fill={i === 2 ? "#b9c5c1" : color}
+      {!second ? (
+        payment ? (
+          <>
+            <rect x="14" y="90" width="150" height="82" rx="9" fill="white" />
+            <text x="24" y="112" fontSize="10" fill="#637089">
+              Monthly fee
+            </text>
+            <text x="24" y="140" fontSize="24" fontWeight="bold">
+              ₹240
+            </text>
+            <text x="24" y="159" fontSize="10" fill={color} fontWeight="bold">
+              ● Ready to pay
+            </text>
+            <rect x="14" y="185" width="150" height="36" rx="9" fill={color} />
+            <text
+              x="54"
+              y="207"
+              fontSize="12"
+              fill="white"
+              fontWeight="bold"
+            >
+              Pay with UPI
+            </text>
+          </>
+        ) : (
+          [0, 1, 2].map((i) => (
+            <g key={i} transform={`translate(14 ${90 + i * 58})`}>
+              <rect width="150" height="48" rx="9" fill="white" />
+              <rect x="12" y="14" width="70" height="8" rx="4" fill="#d7dee9" />
+              <rect x="12" y="28" width="96" height="7" rx="3" fill="#e7ecf4" />
+              <rect
+                x="120"
+                y="16"
+                width="16"
+                height="16"
+                rx="4"
+                fill={i < 2 ? color : "#e4e9f2"}
               />
-              <path
-                d="M13 22l3 3 5-6"
-                stroke="white"
-                strokeWidth="2"
-                fill="none"
-              />
-              <text x="32" y="26" fontSize="11" fontWeight="bold">
-                {l}
-              </text>
             </g>
-          ))}
-        </>
+          ))
+        )
       ) : (
         <>
-          <rect x="19" y="87" width="150" height="74" rx="10" fill={color} />
-          <text x="32" y="109" fontSize="10" fill="white">
-            {payment ? "Collected today" : "Households surveyed"}
+          <rect x="14" y="90" width="150" height="58" rx="9" fill="white" />
+          <text x="24" y="115" fontSize="12" fontWeight="bold">
+            {payment ? "Paid · ₹240" : "24 records queued"}
           </text>
-          <text x="32" y="140" fontSize="24" fill="white" fontWeight="bold">
-            {payment ? "₹ 2,450" : "24 / 36"}
+          <text x="24" y="133" fontSize="10" fill={color}>
+            {payment ? "Verified in 1.2s" : "Synced when online"}
           </text>
-          <rect
-            x="19"
-            y="175"
-            width="150"
-            height="115"
-            fill="#dbe8d9"
-            rx="10"
-          />
+          <rect x="14" y="158" width="150" height="114" rx="9" fill="#d9efe4" />
           <path
-            d="M20 240L85 221 110 176M54 175L72 224 60 290M23 191L168 237M36 274L168 199M95 215L142 289"
+            d="M22 252c26-50 56-16 86-60 14-20 30-14 48-22"
             stroke="white"
             strokeWidth="6"
             fill="none"
@@ -213,6 +224,19 @@ function Phone({ payment, second }: { payment: boolean; second: boolean }) {
 }
 
 export default function ProjectPreview({ id }: { id: string }) {
+  const image = previewImages[id];
+  if (image) {
+    return (
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={640}
+        height={320}
+        priority
+      />
+    );
+  }
+
   const data = dashboards[id as keyof typeof dashboards];
   const payment = id === "gmc-payment";
   return (

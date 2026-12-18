@@ -53,36 +53,13 @@ export const PORTFOLIO_DATA = {
     status: 'Available for Full-time Roles',
     experienceYears: '1.5+ Years',
     summary:
-      'Full Stack Developer with 1.5+ years of experience developing and maintaining production web and mobile applications using React, React Native, Next.js, TypeScript, Node.js, RESTful APIs, and SQL databases. Experienced in end-to-end application development, API integration, role-based access control (RBAC), database-driven workflows, dashboards, performance optimization, and production deployment. Currently contributing to a flagship React Native application developed for Guwahati Municipal Corporation (GMC).',
+      'Full Stack Developer with 1.5+ years of experience specializing in **React, React Native, Next.js, TypeScript, and Node.js**. Experienced in developing web and mobile applications, RESTful APIs, and database-driven systems for multiple government departments, with a focus on end-to-end development, system integration, and deployment',
   },
-
-  highlights: [
-    {
-      metric: '10,000+',
-      label: 'Institutions Managed',
-      detail: 'Schools & Colleges in Assam Provincialization Portal',
-    },
-    {
-      metric: '35,000+',
-      label: 'Teachers & Educators',
-      detail: 'Processed through state-level multi-tier verification',
-    },
-    {
-      metric: 'State-Level',
-      label: 'Civic Recognition',
-      detail: 'Officially launched by Hon\'ble Chief Minister of Assam',
-    },
-    {
-      metric: 'City-Scale',
-      label: 'GMC Field Mobility',
-      detail: 'Swachhata Sakhi mobile app for municipal survey & payments',
-    },
-  ],
 
   projects: [
     {
       id: 'pms',
-      shortTitle: 'Assam education portal',
+      shortTitle: 'Provincialization Management System',
       summary: 'A verification workflow for 10,000+ schools and colleges and 35,000+ educators.',
       title: 'Provincialization Management System (PMS)',
       subtitle: 'State-Level Education Governance & Institutional Verification Portal',

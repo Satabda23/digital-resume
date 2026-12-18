@@ -1,41 +1,21 @@
 "use client";
 import { useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { Project } from "@/data/portfolioData";
 import styles from "./ProjectCard.module.scss";
 import ProjectPreview from "./ProjectPreview";
-
-const loading = () => <p role="status">Loading interactive demo...</p>;
-const Iaq = dynamic(() => import("./InteractiveSimulators/IaqSimulator"), {
-  loading,
-});
-const Rbac = dynamic(() => import("./InteractiveSimulators/RbacSimulator"), {
-  loading,
-});
-const Sync = dynamic(
-  () => import("./InteractiveSimulators/MobileSyncSimulator"),
-  { loading },
-);
-const Payment = dynamic(
-  () => import("./InteractiveSimulators/PaymentFlowSimulator"),
-  { loading },
-);
 
 export default function ProjectCard({ project: p }: { project: Project }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState("");
   const { shortTitle: title, summary } = p;
+
   function open(section: string) {
     setTab(section);
     dialog.current?.showModal();
   }
-  const tabs = [
-    "overview",
-    "contributions",
-    "architecture",
-    "challenges",
-    ...(p.simulatorType ? ["demo"] : []),
-  ];
+
+  const tabs = ["overview", "contributions", "architecture", "challenges"];
+
   return (
     <article className={styles.card}>
       <div className={styles.cover}>
@@ -47,19 +27,6 @@ export default function ProjectCard({ project: p }: { project: Project }) {
             {title} <span aria-hidden="true">↗</span>
           </button>
         </h3>
-        {p.simulatorType && (
-          <button
-            className={styles.demo}
-            aria-haspopup="dialog"
-            aria-label={`Try demo for ${title}`}
-            onClick={() => open("demo")}
-          >
-            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 2L14 8L3 14Z" fill="currentColor" />
-            </svg>{" "}
-            Try demo
-          </button>
-        )}
       </div>
       <p>{summary}</p>
       <div className={styles.stack}>
@@ -95,7 +62,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
                 aria-pressed={tab === t}
                 onClick={() => setTab(t)}
               >
-                {t === "demo" ? "Demo" : t.charAt(0).toUpperCase() + t.slice(1)}
+                {t.charAt(0).toUpperCase() + t.slice(1)}
               </button>
             ))}
           </div>
@@ -132,20 +99,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
                 ))}
               </ul>
             )}
-            {tab === "demo" && (
-              <>
-                <p className="demo-note">
-                  Interactive simulation of the workflow. Uses sample data,
-                  separate from production systems.
-                </p>
-                <div className="simulator-shell">
-                  {p.simulatorType === "pms-rbac" && <Rbac />}
-                  {p.simulatorType === "gmc-survey" && <Sync />}
-                  {p.simulatorType === "goodair-iaq" && <Iaq />}
-                  {p.simulatorType === "gmc-payment" && <Payment />}
-                </div>
-              </>
-            )}
+
           </div>
         </div>
       </dialog>

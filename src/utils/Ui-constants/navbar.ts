@@ -6,7 +6,6 @@ export interface NavLinkItem {
 
 export const NAV_LINKS: readonly NavLinkItem[] = [
   { label: "Projects", href: "#projects" },
-  { label: "Architecture", href: "#architecture" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
